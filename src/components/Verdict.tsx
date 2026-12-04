@@ -14,7 +14,7 @@ interface Props {
 type State =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'done'; text: string }
+  | { status: 'done'; text: string; asked: string }
   | { status: 'failed'; reason: VerdictFailure }
 
 const failureText: Record<VerdictFailure, string> = {
@@ -34,6 +34,8 @@ export default function Verdict({ method, question, draws }: Props) {
   // Stop waiting for an answer nobody will see.
   useEffect(() => () => inFlight.current?.abort(), [])
 
+  const typed = question.trim()
+
   const ask = async () => {
     inFlight.current?.abort()
     const controller = new AbortController()
@@ -42,8 +44,8 @@ export default function Verdict({ method, question, draws }: Props) {
     trackEvent('request_verdict', { method })
     setState({ status: 'loading' })
     try {
-      const text = await requestVerdict({ method, question, draws }, controller.signal)
-      setState({ status: 'done', text })
+      const text = await requestVerdict({ method, question: typed, draws }, controller.signal)
+      setState({ status: 'done', text, asked: typed })
     } catch (error) {
       if (controller.signal.aborted) return
       setState({
@@ -62,11 +64,29 @@ export default function Verdict({ method, question, draws }: Props) {
       <div aria-live="polite" className="oracle__body">
         {state.status === 'idle' && (
           <p className="oracle__lede">
-            Have the whole spread read together, in answer to your question.
+            {typed
+              ? 'Have the whole spread read together, in answer to your question.'
+              : 'You have not typed a question above. Add one for a direct answer, or ask now for a general reading.'}
           </p>
         )}
         {state.status === 'loading' && <p className="oracle__lede">Reading the cards…</p>}
-        {state.status === 'done' && <p className="oracle__text">{state.text}</p>}
+        {state.status === 'done' && (
+          <>
+            {/* Shows which question this verdict answers, so the two are read together. */}
+            <p className="oracle__asked">
+              {state.asked
+                ? `In answer to: “${state.asked}”`
+                : 'No question was asked, so this reads the general course of things.'}
+            </p>
+            <p className="oracle__text">{state.text}</p>
+            {typed !== state.asked && (
+              <p className="oracle__lede">
+                Your question has changed since this verdict was given. Ask again to have the new
+                one answered.
+              </p>
+            )}
+          </>
+        )}
         {state.status === 'failed' && <p className="oracle__lede">{failureText[state.reason]}</p>}
       </div>
 

@@ -2,7 +2,7 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "tarot-verdict",
   "main": "index.ts",
-  "compatibility_date": "2026-11-01",
+  "compatibility_date": "2026-05-01",
 
   // Workers AI: the free plan includes 10,000 Neurons a day.
   "ai": { "binding": "AI" },
