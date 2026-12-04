@@ -17,7 +17,8 @@ export default function Layout() {
   // so its <title> is already in place. Query changes (the library filter) are not page views.
   const { pathname } = useLocation()
   useEffect(() => {
-    trackPageView(pathname)
+    // The browser's path, not the router's: it includes any sub-path the site is served from.
+    trackPageView(window.location.pathname)
   }, [pathname])
 
   const [banner, setBanner] = useState<BannerState>(() =>

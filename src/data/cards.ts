@@ -19,7 +19,7 @@ export interface Card {
   img: string
 }
 
-export const cards: Card[] = [
+const data: Card[] = [
   {"id":"the-magician","num":"I","name":"The Magician","group":"Greater Arcana","key":"Skill · Diplomacy · Address","up":"Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male.","rev":"Physician, Magus, mental disease, disgrace, disquiet.","img":"/cards/the-magician.jpg"},
   {"id":"the-high-priestess","num":"II","name":"The High Priestess","group":"Greater Arcana","key":"Secrets · Mystery · Wisdom","up":"Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.","rev":"Passion, moral or physical ardour, conceit, surface knowledge.","img":"/cards/the-high-priestess.jpg"},
   {"id":"the-empress","num":"III","name":"The Empress","group":"Greater Arcana","key":"Fruitfulness · Action · Initiative","up":"Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.","rev":"Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation.","img":"/cards/the-empress.jpg"},
@@ -99,3 +99,10 @@ export const cards: Card[] = [
   {"id":"two-of-pentacles","num":"","name":"Two of Pentacles","group":"Pentacles","key":"Gaiety · Recreation · News","up":"On the one hand it is represented as a card of gaiety, recreation and its connexions, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment.","rev":"Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange.","img":"/cards/two-of-pentacles.jpg"},
   {"id":"ace-of-pentacles","num":"","name":"Ace of Pentacles","group":"Pentacles","key":"Perfect contentment · Felicity · Ecstasy","up":"Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.","rev":"The evil side of wealth, bad intelligence; also great riches. In any case it shews prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not.","img":"/cards/ace-of-pentacles.jpg"},
 ]
+
+// Picture paths above are written from the site root. BASE_URL is "/" unless the
+// site is served from a sub-path (GitHub Pages serves it from /<repository>/).
+export const cards: Card[] = data.map((card) => ({
+  ...card,
+  img: import.meta.env.BASE_URL + card.img.slice(1),
+}))

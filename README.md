@@ -63,4 +63,18 @@ src/components/        layout (header, footer) and the card tile
 Only The Magician has a longer account so far. To give another card one, add an entry to
 `cardDetails` keyed by its id; a card without an entry shows its divinatory meanings only.
 
-For production, the host must serve `index.html` for every route (single-page app fallback).
+## Deploying
+
+The site is on GitHub Pages at <https://agholo.github.io/tarot/>. To publish the current code:
+
+```bash
+npm run deploy
+```
+
+This builds the site for the `/tarot/` path and replaces the `gh-pages` branch with the result
+(`scripts/deploy.sh`). The build runs on your machine, so it uses the measurement ID from your
+local `.env.production`. Pages has no rewrite rules, so the script also publishes the app as
+`404.html`; that is what makes a direct link such as `/tarot/cards/the-magician` load.
+
+On any other host, serve `index.html` for every route (single-page app fallback). If the site is
+not at the root of its domain, build with `vite build --base=/your-path/`.
