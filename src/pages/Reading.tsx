@@ -20,6 +20,7 @@ import {
   ordinals,
   querents,
   reshuffleRemainder,
+  significatorMeaning,
   significators,
   spreads,
   yesNoVerdict,
@@ -141,17 +142,25 @@ function Field({
   value,
   options,
   onChange,
+  describedBy,
 }: {
   id: string
   label: string
   value: string
   options: readonly string[]
   onChange: (value: string) => void
+  /** Id of the text that explains the current choice */
+  describedBy?: string
 }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+      <select
+        id={id}
+        value={value}
+        aria-describedby={describedBy}
+        onChange={(e) => onChange(e.target.value)}
+      >
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}
@@ -386,6 +395,7 @@ export default function Reading() {
                 value={state.significator}
                 options={significators}
                 onChange={setSignificator}
+                describedBy="significator-hint"
               />
             )}
             {(method === 'alt' || method === 'thirtyfive') && (
@@ -410,6 +420,41 @@ export default function Reading() {
               Shuffle and deal
             </button>
           </div>
+          {(isCeltic || method === 'mathers') && (
+            <div className="sig-help">
+              <p id="significator-hint">
+                <strong>{state.significator}</strong> stands for{' '}
+                {significatorMeaning(state.significator)}.
+              </p>
+              <details>
+                <summary>How Waite chooses the Significator</summary>
+                <p>
+                  It is the card that best fits the person asking, by age and by colouring, and it
+                  is taken out of the pack before the cards are shuffled.
+                </p>
+                <ul>
+                  <li>A King for a man under forty; a Knight for a man of forty or over.</li>
+                  <li>A Queen for a woman over forty; a Page for a younger woman.</li>
+                  <li>
+                    Wands for the very fair, Cups for light brown or dull fair hair, Swords for
+                    dark brown hair, Pentacles for the very dark.
+                  </li>
+                  <li>
+                    Temperament may outweigh colouring: someone dark but energetic is better shewn
+                    by Swords than Pentacles, and someone fair but indolent by Cups than Wands.
+                  </li>
+                  <li>
+                    Justice stands for the matter and not a person, when the question is about
+                    legal affairs.
+                  </li>
+                </ul>
+                <p>
+                  These are Waite's categories of 1910. If none fits, choose the card you feel
+                  stands for you.
+                </p>
+              </details>
+            </div>
+          )}
           <p className="reading-intro__howto">{howTo[method]}</p>
         </div>
       </section>

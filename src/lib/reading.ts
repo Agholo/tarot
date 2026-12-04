@@ -351,6 +351,31 @@ export const significators = [
   'Justice',
 ]
 
+/** Waite's rule for court cards: the rank gives age and sex, the suit gives colouring. */
+const significatorRanks: Record<string, string> = {
+  King: 'a man under forty',
+  Queen: 'a woman over forty',
+  Knight: 'a man of forty or over',
+  Page: 'a woman under forty',
+}
+
+const significatorSuits: Record<string, string> = {
+  Wands: 'who is very fair, with yellow or auburn hair, a fair complexion and blue eyes',
+  Cups: 'with light brown or dull fair hair and grey or blue eyes',
+  Swords: 'with dark brown hair, hazel or grey eyes and a dull complexion',
+  Pentacles: 'with very dark brown or black hair, dark eyes and a sallow or swarthy complexion',
+}
+
+/** Whom or what a Significator stands for, e.g. "a woman over forty with light brown…". */
+export function significatorMeaning(name: string): string {
+  const [rank, , suit] = name.split(' ')
+  if (rank in significatorRanks && suit in significatorSuits) {
+    return `${significatorRanks[rank]} ${significatorSuits[suit]}`
+  }
+  // The one Significator that is not a court card: Waite's example is Justice.
+  return 'the matter itself, not a person, when the question is about legal affairs'
+}
+
 export const querents = ['The Magician', 'The High Priestess']
 
 /** Papus gives a suit to each matter; the value is where that suit starts in the deck. */

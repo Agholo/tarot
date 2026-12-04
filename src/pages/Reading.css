@@ -180,6 +180,49 @@
   outline-offset: 8px;
 }
 
+/* What the chosen Significator stands for, and how to choose one */
+.sig-help {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 760px;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.sig-help strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sig-help summary {
+  width: fit-content;
+  padding: 6px 0;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.sig-help summary:hover {
+  color: var(--gold-light);
+}
+
+.sig-help details > p,
+.sig-help ul {
+  margin-top: 8px;
+}
+
+.sig-help ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.sig-help li::marker {
+  color: var(--gold);
+}
+
 /* ---------- Board and panel ---------- */
 
 .reading {
