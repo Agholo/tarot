@@ -102,7 +102,10 @@ const data: Card[] = [
 
 // Picture paths above are written from the site root. BASE_URL is "/" unless the
 // site is served from a sub-path (GitHub Pages serves it from /<repository>/).
+// Outside Vite (the verdict Worker reads this file too) there is no env at all.
+const base: string = import.meta.env?.BASE_URL ?? '/'
+
 export const cards: Card[] = data.map((card) => ({
   ...card,
-  img: import.meta.env.BASE_URL + card.img.slice(1),
+  img: base + card.img.slice(1),
 }))

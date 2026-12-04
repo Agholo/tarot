@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import Verdict from '../components/Verdict.tsx'
 import { cards } from '../data/cards.ts'
 import { cardByName } from '../data/deck.ts'
 import { trackEvent } from '../lib/analytics.ts'
@@ -28,6 +29,7 @@ import {
   type MethodId,
   type ReadingState,
 } from '../lib/reading.ts'
+import { verdictConfigured } from '../lib/verdict.ts'
 import './Reading.css'
 
 const waiteMethods = methods.filter((m) => m.waite)
@@ -214,7 +216,7 @@ export default function Reading() {
   // Dealing is random, so each new deal is worked out here, in the event,
   // and handed to setState as a finished value.
   const deal = () => {
-    // Only the method is recorded; the question typed above never leaves the page.
+    // Analytics gets the method only, never the question typed above.
     trackEvent('deal_reading', { method })
     const next = { ...state, selected: firstSelection(method) }
     if (method === 'celtic') next.celtic = dealCeltic(state.significator)
@@ -314,6 +316,15 @@ export default function Reading() {
   )
 
   const sideName = method === 'mathers' ? state.significator : state.querent
+
+  /* --- Every card on the table, for the verdict --- */
+  const table: readonly Draw[] = isCeltic
+    ? state.celtic
+    : isPlaced(method)
+      ? state.placed[method]
+      : lineSet
+  // A new deal or method is a new reading, so the verdict starts over with it.
+  const tableKey = `${method}:${table.map(([index, reversed]) => `${index}${reversed ? 'r' : ''}`).join('.')}`
   const verdict = method === 'yesno' ? yesNoVerdict(state.placed.yesno) : null
 
   return (
@@ -564,6 +575,10 @@ export default function Reading() {
                 : readingCard.up}
             </p>
           </article>
+
+          {verdictConfigured && (
+            <Verdict key={tableKey} method={method} question={question} draws={table} />
+          )}
 
           {rows.length > 0 && (
             <div className="rows">

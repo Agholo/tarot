@@ -40,6 +40,36 @@ Once accepted, the app sends a `page_view` on every route change, plus three eve
 In the GA property, open Admin › Data streams › your stream › Enhanced measurement › Page views
 and turn off "Page changes based on browser history events", or route changes are counted twice.
 
+## The AI verdict
+
+The Reading page can have the whole spread read together by an AI model. It is off until
+`VITE_VERDICT_URL` points at the Worker in `worker/`, a small Cloudflare Worker that calls
+Workers AI. The site is static, so the Worker is what keeps the model behind an address you control.
+
+One-time setup, with a free Cloudflare account:
+
+```bash
+npx wrangler login       # opens the browser to sign in
+npm run worker:deploy    # prints the Worker's address
+```
+
+Put that address in `.env.production` as `VITE_VERDICT_URL=...`, then `npm run deploy`.
+
+How it behaves:
+
+- The browser sends only the method, the question and which cards fell where. The Worker looks up
+  the card names, places and Waite's meanings itself (it imports `src/data` and `src/lib/reading.ts`),
+  so it cannot be used to send arbitrary prompts. Redeploy the Worker if those files change.
+- It answers only the sites listed in `ALLOWED_ORIGINS` in `worker/wrangler.jsonc`, and allows one
+  visitor ten verdicts a minute. Add your domain there if the site moves.
+- The free plan gives 10,000 Neurons a day, shared by all visitors: a few hundred verdicts with the
+  default model (`MODEL` in `worker/wrangler.jsonc`). When it runs out, the page says the verdict is
+  unavailable and the reading itself carries on working. The allowance resets at 00:00 UTC.
+- The question leaves the browser only when a visitor presses "Give the verdict", and the page
+  says so. It is never sent to Analytics.
+
+`npm run worker:dev` runs the Worker locally; it still uses your Cloudflare account for the model.
+
 ## Pages
 
 | Route        | Page                                                              |
@@ -56,6 +86,8 @@ public/cards/          the 78 card pictures, named by card id
 src/data/cards.ts      every card: name, group, key words, upright and reversed meanings
 src/data/cardDetails.tsx  the longer account of a card (Waite's description, symbols)
 src/lib/reading.ts     the reading methods, spreads and dealing
+src/lib/verdict.ts     the request for the AI verdict
+worker/                the Cloudflare Worker that writes the verdict
 src/pages/             one component and stylesheet per page
 src/components/        layout (header, footer) and the card tile
 ```

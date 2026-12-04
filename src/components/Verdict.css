@@ -1,0 +1,47 @@
+.oracle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 32px 32px;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+}
+
+.oracle__body {
+  width: 100%;
+}
+
+.oracle__lede {
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.oracle__text {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.oracle .btn:disabled {
+  background: var(--line-strong);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.oracle__note {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .oracle {
+    padding: 22px 24px 24px;
+  }
+
+  .oracle .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
