@@ -1,0 +1,217 @@
+.card-page {
+  background: radial-gradient(ellipse 50% 520px at 16% 260px, #2b1454 0%, #150b28 55%, var(--bg) 100%);
+}
+
+.card-page__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-block: 32px 96px;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.card-page__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 80px;
+}
+
+/* Picture and pager */
+.card-page__aside {
+  flex: 0 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  margin: 0 auto;
+}
+
+/* The large picture gets a second mat and rule */
+.card-page__frame {
+  width: 232px;
+  max-width: 100%;
+  padding: 10px;
+  box-shadow:
+    0 0 0 8px var(--mat),
+    0 0 0 9px var(--violet),
+    0 0 0 14px var(--bg),
+    0 0 0 15px var(--line-strong),
+    0 32px 64px rgba(0, 0, 0, 0.7);
+}
+
+.card-page__pager {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card-page__pager a {
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+.card-page__pager a:last-child:not(:first-child) {
+  text-align: right;
+}
+
+/* Text */
+.card-page__article {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.card-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-page__title {
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+}
+
+.card-page__tagline {
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+.card-page__section,
+.card-page__words {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-page__words {
+  max-width: 700px;
+}
+
+.card-page__words p {
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.meanings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+}
+
+.meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: var(--text-soft);
+}
+
+.meaning--reversed {
+  background: var(--panel-raised);
+  border-color: var(--violet);
+}
+
+.meaning__title {
+  font-size: 20px;
+}
+
+.card-page__symbols {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 700px;
+}
+
+.symbols {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+
+.symbol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.symbol dt {
+  flex: 0 0 220px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--heading);
+}
+
+.symbol dd {
+  flex: 1 1 280px;
+  color: var(--text-muted);
+}
+
+/* The cards that come next in the book */
+.following {
+  border-top: 1px solid var(--line);
+}
+
+.following__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-block: 72px 88px;
+}
+
+.following__title {
+  font-size: 28px;
+}
+
+.following__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 150px));
+  gap: 32px 28px;
+}
+
+@media (max-width: 520px) {
+  .card-page__inner {
+    padding-block: 24px 72px;
+  }
+
+  .card-page__article {
+    gap: 44px;
+  }
+
+  .card-page__words p {
+    font-size: 19px;
+  }
+
+  .following__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

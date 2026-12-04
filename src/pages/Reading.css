@@ -1,0 +1,683 @@
+/* ---------- Intro: methods and question ---------- */
+
+.reading-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 72px 48px;
+}
+
+.reading-intro__title {
+  max-width: 820px;
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.reading-intro__lede {
+  max-width: 640px;
+  font-size: 21px;
+  color: var(--text-soft);
+}
+
+.reading-intro__label {
+  margin-top: 28px;
+}
+
+.reading-intro__howto {
+  max-width: 760px;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 20px;
+}
+
+.methods--waite {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+.method {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 26px 28px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.method:hover {
+  border-color: var(--gold);
+}
+
+.method[aria-pressed='true'] {
+  background: var(--panel-raised);
+  border-color: var(--gold);
+}
+
+.method__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.method__count {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.method__chosen {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.method__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--heading);
+}
+
+.method__use {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--text-soft);
+}
+
+.method__text {
+  color: var(--text-muted);
+}
+
+.method__source {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Question, choice and deal */
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px 24px;
+  margin-top: 24px;
+}
+
+.field {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field--wide {
+  flex: 2 1 320px;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--panel);
+  border: 1px solid var(--violet);
+  border-radius: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 19px;
+}
+
+.field select {
+  padding: 0 12px;
+}
+
+.field input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.fields__deal {
+  flex: 0 0 auto;
+  height: 52px;
+}
+
+.fields__deal:focus-visible {
+  outline-offset: 8px;
+}
+
+/* ---------- Board and panel ---------- */
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 64px 72px;
+  padding-block: 40px 104px;
+}
+
+.board {
+  flex: 1 1 560px;
+  min-width: 0;
+  padding: 48px 24px;
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.reading__panel {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* A dealt card you can press */
+.slot {
+  display: block;
+  width: 100%;
+  outline: 2px solid transparent;
+  outline-offset: 7px;
+  cursor: pointer;
+}
+
+.slot:hover {
+  filter: brightness(1.12);
+}
+
+.slot[aria-pressed='true'] {
+  outline-color: var(--gold-light);
+}
+
+.slot:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 8px;
+}
+
+.is-reversed {
+  transform: rotate(180deg);
+}
+
+.place-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.place-label--small {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- The Celtic method: a cross and a staff ---------- */
+
+.celtic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+}
+
+.celtic__cross {
+  flex: 0 1 430px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 28px 52px;
+}
+
+.celtic__staff {
+  flex: 0 1 108px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.celtic__place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.celtic__place--tight {
+  gap: 10px;
+}
+
+.celtic__centre {
+  position: relative;
+  width: 100%;
+}
+
+/* The second card lies across the first */
+.slot--crossing {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  --drop: 0 10px 24px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Spreads laid in lines ---------- */
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lines__note {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold);
+}
+
+.lines__body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.lines__rows {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.line__label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.line__meaning {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.line__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.line--rtl .line__head {
+  justify-content: flex-end;
+}
+
+.line--rtl .line__cards {
+  flex-direction: row-reverse;
+}
+
+.mini {
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  cursor: pointer;
+}
+
+.mini img {
+  width: 100%;
+}
+
+.mini:hover {
+  filter: brightness(1.15);
+}
+
+.mini[aria-pressed='true'],
+.mini:focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.lines__side {
+  flex: 0 0 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lines__side-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.lines__side-card {
+  width: 62px;
+  --pad: 2px;
+}
+
+/* ---------- Spreads placed on a grid ---------- */
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.verdict__label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.verdict__answer {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--heading);
+}
+
+.verdict__tally {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.placed {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, var(--card)));
+  justify-content: center;
+  align-items: start;
+  gap: 24px 14px;
+}
+
+.placed__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- The reading ---------- */
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: var(--panel-raised);
+  border: 1px solid var(--violet);
+}
+
+.reading-card__place {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.reading-card__about {
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.reading-card__name {
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.reading-card__orientation {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.reading-card__meaning {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover,
+.row[aria-pressed='true'] {
+  background: var(--panel-raised);
+}
+
+.row[aria-pressed='true'] {
+  border-left-color: var(--gold);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.row__num {
+  flex: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-align: right;
+  color: var(--gold);
+}
+
+.row__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.row__phrase {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.row__orientation {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legend__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.legend dt {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--heading);
+}
+
+.legend dd {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.reading__note {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .reading-intro {
+    padding-block: 56px 40px;
+  }
+
+  .fields__deal {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .reading {
+    gap: 40px;
+    padding-block: 24px 72px;
+  }
+
+  .board {
+    padding: 32px 14px;
+  }
+
+  .celtic {
+    gap: 20px;
+  }
+
+  .celtic__cross {
+    gap: 22px 18px;
+  }
+
+  .celtic__staff {
+    gap: 16px;
+  }
+
+  .place-label {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  /* The Querent or Significator moves above the lines, and seven cards fill a row */
+  .lines__body {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .lines__side {
+    flex: none;
+    align-self: flex-end;
+  }
+
+  .line__cards {
+    gap: 6px;
+  }
+
+  .mini {
+    flex: 0 0 calc((100% - 36px) / 7);
+    width: auto;
+    padding: 1px;
+  }
+
+  .placed {
+    gap: 20px 6px;
+  }
+
+  .verdict__answer {
+    font-size: 34px;
+  }
+
+  .reading-card {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,341 @@
+/* Tokens, base and the pieces every page shares. */
+
+:root {
+  /* Grounds */
+  --bg: #0a0710;
+  --board: #0e0918;
+  --panel: #130c1f;
+  --panel-raised: #1b0f33;
+  --mat: #150d24;
+
+  /* Lines */
+  --line: #2c1c4a;
+  --line-strong: #3a2560;
+  --violet: #5a3d94;
+  --violet-light: #6b4fa0;
+
+  /* Gold */
+  --gold: #cfae6a;
+  --gold-light: #ead9ae;
+  --on-gold: #130b1f;
+
+  /* Text */
+  --text: #efe8f7;
+  --heading: #f6f0fb;
+  --text-soft: #d9cdea;
+  --text-muted: #b9abcf;
+
+  --font-display: 'Cinzel Variable', 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+
+  --gutter: 32px;
+  --page: 1200px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--heading);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--gold);
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Type ---------- */
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Small gold section label, set as a heading */
+.label-heading {
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.section-title {
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.plain-link {
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 0;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--gold-light);
+  color: var(--on-gold);
+}
+
+.btn--ghost {
+  border: 1px solid var(--violet-light);
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.btn--ghost:hover {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+/* ---------- Card frame ----------
+   A gold rule, a dark mat and a violet rule around every picture. */
+
+.frame {
+  --pad: 5px;
+  --ring: 4px;
+  --drop: 0 0 transparent;
+  padding: var(--pad);
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  box-shadow:
+    0 0 0 var(--ring) var(--mat),
+    0 0 0 calc(var(--ring) + 1px) var(--violet),
+    var(--drop);
+}
+
+.frame img {
+  width: 100%;
+}
+
+.frame--sm {
+  --pad: 4px;
+  --ring: 3px;
+}
+
+.frame--lg {
+  --pad: 6px;
+  --ring: 5px;
+}
+
+/* ---------- Card tile (picture, numeral, name) ---------- */
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+}
+
+.tile .frame {
+  margin-bottom: 8px;
+}
+
+.tile__num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.tile__name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.tile__key {
+  font-size: 15px;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 20px;
+}
+
+.site-header__brand {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  padding: 12px 0;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--heading);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding-block: 40px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ---------- Page intro band (Cards, Reading) ---------- */
+
+.intro {
+  background: radial-gradient(ellipse 70% 100% at 50% 0%, #24124a 0%, #130a24 55%, var(--bg) 100%);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 520px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}

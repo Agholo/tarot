@@ -1,0 +1,87 @@
+.consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--panel-raised);
+  border-top: 1px solid var(--gold);
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.consent__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 24px;
+}
+
+.consent__copy {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.consent__title {
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.consent__title:focus {
+  outline: none;
+}
+
+.consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Both answers carry the same weight */
+.consent__actions .btn {
+  min-width: 132px;
+  justify-content: center;
+}
+
+/* The footer's way back to the banner */
+.site-footer__settings {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.site-footer__settings:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 520px) {
+  .consent__inner {
+    padding-block: 18px;
+  }
+
+  .consent__copy {
+    font-size: 16px;
+  }
+
+  .consent__actions {
+    width: 100%;
+  }
+
+  .consent__actions .btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 0 12px;
+  }
+}
