@@ -24,6 +24,10 @@ Analytics is off until a GA4 measurement ID is set. Copy `.env.example` to `.env
 VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
 
+Every `.env` file except `.env.example` is ignored by git, so the ID is not in the repository.
+Where the site is built for production (a host or CI), set `VITE_GA_MEASUREMENT_ID` as an
+environment variable for the build; a build without it has no analytics and no banner.
+
 Analytics runs only with the visitor's consent. On a first visit a banner asks; until they accept,
 the Google tag is not loaded and no cookie is set. The choice is kept in `localStorage`
 (`analytics-consent`) and can be changed from "Cookie settings" in the footer; declining after
